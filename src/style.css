@@ -1,0 +1,86 @@
+:root {
+  --good: #16a34a;
+  --good-bg: #f0fdf4;
+  --bad: #dc2626;
+  --bad-bg: #fef2f2;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f8fafc;
+  line-height: 1.5;
+}
+
+header {
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+}
+header h1 { margin: 0 0 .25rem; font-size: 2rem; }
+header p { margin: 0 auto; max-width: 640px; color: var(--muted); }
+header code { background: #eef2ff; padding: .1em .4em; border-radius: 4px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 980px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+}
+.panel.leaky { border-top: 4px solid var(--bad); }
+.panel.safe { border-top: 4px solid var(--good); }
+
+.panel h2 { margin: 0 0 .25rem; font-size: 1.15rem; }
+.panel .sub { margin: 0 0 1rem; color: var(--muted); font-size: .85rem; }
+
+.balance {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin: .5rem 0 1rem;
+}
+.balance.corrupt { color: var(--bad); }
+.balance.ok { color: var(--good); }
+
+.controls { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.controls input {
+  width: 90px; padding: .45rem .6rem;
+  border: 1px solid var(--line); border-radius: 8px; font-size: .9rem;
+}
+button {
+  padding: .45rem .8rem; border: none; border-radius: 8px;
+  font-size: .85rem; font-weight: 600; cursor: pointer; color: #fff;
+  background: #475569;
+}
+button:hover { filter: brightness(1.08); }
+button.cheat { background: var(--bad); width: 100%; margin-top: .25rem; }
+
+.note {
+  min-height: 2.5em; margin: .5rem 0 0; padding: .5rem .7rem;
+  border-radius: 8px; font-size: .85rem;
+}
+.note.bad { background: var(--bad-bg); color: var(--bad); }
+.note.good { background: var(--good-bg); color: var(--good); }
+
+.ledger { margin-top: 1rem; }
+.ledger h3 { margin: 0 0 .4rem; font-size: .8rem; text-transform: uppercase; color: var(--muted); letter-spacing: .03em; }
+.ledger ol { margin: 0; padding-left: 1.2rem; font-size: .82rem; color: var(--muted); max-height: 160px; overflow: auto; }
+.ledger li { margin-bottom: .15rem; }
+
+footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 1rem 1rem 3rem; }
